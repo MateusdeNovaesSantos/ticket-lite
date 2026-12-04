@@ -1,0 +1,46 @@
+# --- Python & Bytecode ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# --- Virtual Environments ---
+.venv/
+venv/
+env/
+ENV/
+
+# --- Flask ---
+instance/
+.webassets-cache
+.env
+.flaskenv
+
+# --- PostgreSQL & Databases ---
+*.sql
+*.sqlite3
+*.sqlite3-journal
+*.db
+pgdata/
+postgres-data/
+
+# --- Pytest & Coverage ---
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+pytestdebug.log
+.tox/
+.hypothesis/
+
+# --- IDEs & OS ---
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

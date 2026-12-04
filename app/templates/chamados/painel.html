@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block styles %}{% endblock %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div>
+    <div class="d-flex justify-content-between align-items-center">
+        <div class="d-flex">
+            <button>Filtrar</button>
+        </div>
+        <button>+ Novo Chamado</button>
+    </div>
+    <table class="table table align-middle">
+        <thead class="bg-colored">
+            <tr>
+                <th>#ID</th>
+                <th>Categoria</th>
+                <th>Prioridade</th>
+                <th>Status</th>
+                <th>Solicitante</th>
+                <th>Criado em</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+    </table>
+</div>
+{% endblock %}

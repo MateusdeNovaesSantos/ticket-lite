@@ -1,0 +1,36 @@
+:root {
+    --bs-primary-fg: #2563eb;
+    --bs-secondary-fg: #6B7280;
+    --bs-font-sans-serif: "Inter", system-ui, -apple-system, sans-serif;
+    
+    /* btn variables */
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('../fonts/Inter/Inter-VariableFont_opsz\,wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+}
+
+/* Aplicando a fonte na página */
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+.form-control:focus::placeholder {
+  opacity: 0;
+}
+
+.theme-secondary.btn-outline{
+    color: black;
+    border-color: #E5E7EB;
+}
+
+.theme-secondary.btn-outline:hover{
+    color: black;
+}
+
+.border-bottom {
+    border-color: #E5E7EB;
+}

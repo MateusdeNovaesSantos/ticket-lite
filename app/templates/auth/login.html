@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/vendor/bootstrap/css/bootstrap.min.css') }}">
+  <script src="{{ url_for('static', filename='css/vendor/bootstrap/js/bootstrap.bundle.min.js') }}" defer></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/custom.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+  <script src="{{ url_for('static', filename='js/login.js') }}" defer></script>
+  <title>Login</title>
+</head>
+
+<body class="login-page">
+  <main class="d-flex min-vh-100 align-items-center justify-content-center px-3 py-4">
+    <section
+      class="login-card card w-100 bg-white border-0 rounded-3 shadow-lg p-8 d-flex flex-column justify-content-between"
+      aria-labelledby="login-title">
+      <header class="d-flex flex-column gap-2 text-center">
+        <div class="d-flex align-items-center justify-content-center gap-2">
+          <img class="d-block flex-shrink-0" src="{{ url_for('static', filename='imgs/ticket_icon.svg') }}" width="28"
+            height="28" alt="" />
+          <h1 id="login-title" class="text-xl fw-bold fg-primary mb-0">
+            ChamadoLite
+          </h1>
+        </div>
+        <p class="text-sm fg-secondary mb-0 bs-fg-3">
+          Acesse sua conta
+        </p>
+      </header>
+
+      <form class="d-flex flex-column gap-3" method="POST" action="{{ url_for('auth.login') }}">
+        <div>
+          <label class="form-label text-sm fw-medium mb-1" for="email">
+            E-mail
+          </label>
+          <input class="form-control shadow-none rounded-5 text-sm py-2 px-3" id="email" name="email" type="email"
+            placeholder="usuario@exemplo.com" autocomplete="email" required />
+        </div>
+
+        <div>
+          <label class="form-label text-sm fw-medium mb-1" for="password">
+            Senha
+          </label>
+          <div class="position-relative">
+            <input class="form-control shadow-none rounded-5 text-sm py-2 ps-3 pe-5" 
+              id="password"
+              name="senha" 
+              type="password"
+              placeholder="••••••••" 
+              autocomplete="current-password" 
+              required 
+            />
+            <button class="btn show-password rounded-5 border-0 p-0 position-absolute top-50 end-0 translate-middle-y me-3"
+              type="button"
+              onclick="togglePassword(this)" 
+              aria-label="Mostrar senha" 
+              aria-pressed="false"
+            >
+              <img class="d-block" src="{{ url_for('static', filename='imgs/show_password.png') }}" width="20"
+                height="20" alt="" />
+            </button>
+          </div>
+        </div>
+
+        <button class="btn btn-solid theme-primary rounded-5 w-100 py-2 fw-semibold" type="submit">
+          Entrar
+        </button>
+      </form>
+
+      <p class="text-sm fg-secondary text-center mb-0">
+        Não tem uma conta?
+        <a class="fw-medium link-primary text-decoration-none"
+          href="{{ url_for('auth.cadastro') }}">
+          Cadastre-se
+        </a>
+      </p>
+    </section>
+  </main>
+</body>
+
+</html>

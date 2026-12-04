@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/vendor/bootstrap/css/bootstrap.min.css') }}">
+    <script type="module" src="{{ url_for('static', filename='css/vendor/bootstrap/js/bootstrap.bundle.min.js') }}" defer></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/custom.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/cadastro.css') }}">
+    <script src="{{ url_for('static', filename='js/cadastro.js') }}" defer></script>
+    <title>Cadastro</title>
+</head>
+
+<body class="cadastro-page">
+    <main class="d-flex min-vh-100 align-items-center justify-content-center px-3 py-4">
+        <section class="cadastro-card card w-100 border-0 bg-white rounded-5 shadow-lg p-9 d-flex flex-column gap-4"
+            aria-labelledby="cadastro-title">
+            <header class="d-flex flex-column gap-2 text-center">
+                <div class="d-flex align-items-center justify-content-center gap-2">
+                    <img class="d-block flex-shrink-0" src="{{ url_for('static', filename='imgs/ticket_icon.svg') }}"
+                        width="28" height="28" alt="" />
+                    <h1 id="cadastro-title" class="text-xl fw-bold fg-primary mb-0">
+                        ChamadoLite
+                    </h1>
+                </div>
+                <p class="text-sm fg-secondary mb-0">
+                    Criar nova conta
+                </p>
+            </header>
+
+            <form class="d-flex flex-column gap-3" method="POST" action="{{ url_for('auth.cadastro') }}">
+                <div>
+                    <label class="form-label text-sm fw-medium mb-2" for="name">
+                        Nome de Usuário
+                    </label>
+                    <input class="form-control shadow-none py-2 px-3 rounded-5 text-sm" id="name" name="nome" type="name"
+                        placeholder="João Silva" autocomplete="name" required />
+                </div>
+                <div>
+                    <label class="form-label text-sm fw-medium mb-2" for="email">
+                        E-mail
+                    </label>
+                    <input class="form-control shadow-none py-2 px-3 rounded-5 text-sm" id="email" name="email" type="email"
+                        placeholder="usuario@exemplo.com" autocomplete="email" required />
+                </div>
+
+                <div>
+                    <label class="form-label text-sm fw-medium mb-2" for="password">
+                        Senha
+                    </label>
+                    <div class="position-relative">
+                        <input class="form-control shadow-none py-2 ps-3 pe-5 rounded-5 text-sm" 
+                            id="password" 
+                            name="senha"
+                            type="password" 
+                            placeholder="••••••••" 
+                            autocomplete="current-password" 
+                            required 
+                            />
+                        <button class="btn btn-with-icon border-0 p-0 position-absolute top-50 end-0 translate-middle-y me-3"
+                            type="button"
+                            onclick="togglePassword(this)"
+                            aria-label="Mostrar senha"
+                            aria-pressed="false"
+                            >
+                            <img class="d-block" 
+                            src="{{ url_for('static', filename='imgs/show_password.png') }}"
+                            width="20" 
+                            height="20" 
+                            />
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="form-label text-sm fw-medium mb-2" for="perfil">
+                        Perfil
+                    </label>
+                    <div class="combobox position-relative"
+                        data-bs-toggle="combobox" 
+                        data-bs-name="language"
+                        >
+                        <input class="form-control shadow-none combobox-input text-sm" id="perfil" name="perfil" placeholder="Solicitante"/>
+                        <button class="btn btn-with-icon border-0 p-0 position-absolute top-50 end-0 translate-middle-y me-3"
+                            type="button" 
+                            onclick="profileMenu(this)" 
+                            aria-label="Mostrar tipos de perfil"
+                            aria-pressed="false"
+                            >
+                            <img class="d-block rotate-icon" 
+                                src="{{ url_for('static', filename='imgs/profile_menu.svg') }}"
+                                width="20"
+                                height="20"
+                                />
+                        </button>
+                    </div>
+                    <div class="menu" aria-label="perfil">
+                        <button class="menu-item" type="button" data-bs-value="sol">Solicitante</button>
+                        <button class="menu-item" type="button" data-bs-value="tec">Técnico</button>
+                    </div>
+                </div>
+
+                <button class="btn btn-solid theme-primary rounded-5 w-100 py-2 fw-semibold" type="submit">
+                    Cadastrar
+                </button>
+            </form>
+
+            <p class="text-sm fg-secondary text-center mb-0">
+                Já possui conta?
+                <a class="fw-medium link-primary text-decoration-none"
+                    href="{{ url_for('auth.login') }}">
+                    realize login
+                </a>
+            </p>
+        </section>
+    </main>
+</body>
+
+</html>

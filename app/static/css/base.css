@@ -1,0 +1,13 @@
+.top-nav {
+    height: 58px;
+    padding: 0px 120px;
+}
+
+.nav-info {
+    width: 270px;
+}
+
+main{
+    padding: 20px 120px 0px 120px;
+    background-color: #f4f5f6;
+}
