@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/vendor/bootstrap/css/bootstrap.min.css') }}">
+    <script type="module" src="{{ url_for('static', filename='css/vendor/bootstrap/js/bootstrap.bundle.min.js') }}" defer></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/custom.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth_base.css') }}">
+    {% block styles %}{% endblock %}
+    {% block scripts %}{% endblock %}
+    <title>{% block title %}{% endblock %}</title>
+</head>
+
+<body class="auth-base">
+    {% block content %}{% endblock %}
+</body>
+</html>

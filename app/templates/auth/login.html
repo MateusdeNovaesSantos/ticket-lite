@@ -1,18 +1,14 @@
-<!DOCTYPE html>
-<html lang="pt-BR" data-bs-theme="light">
+{% extends "auth_base.html" %}
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/vendor/bootstrap/css/bootstrap.min.css') }}">
-  <script src="{{ url_for('static', filename='css/vendor/bootstrap/js/bootstrap.bundle.min.js') }}" defer></script>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/custom.css') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
-  <script src="{{ url_for('static', filename='js/login.js') }}" defer></script>
-  <title>Login</title>
-</head>
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth/login.css') }}">
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/auth/login.js') }}" defer></script>
+{% endblock %}
+{% block title %}Login{% endblock %}
 
-<body class="login-page">
+{% block content %}
   <main class="d-flex min-vh-100 align-items-center justify-content-center px-3 py-4">
     <section
       class="login-card card w-100 bg-white border-0 rounded-3 shadow-lg p-8 d-flex flex-column justify-content-between"
@@ -64,7 +60,7 @@
           </div>
         </div>
 
-        <button class="btn btn-solid theme-primary rounded-5 w-100 py-2 fw-semibold" type="submit">
+        <button class="btn rounded-5 w-100 py-2 fw-semibold" type="submit">
           Entrar
         </button>
       </form>
@@ -72,12 +68,10 @@
       <p class="text-sm fg-secondary text-center mb-0">
         Não tem uma conta?
         <a class="fw-medium link-primary text-decoration-none"
-          href="{{ url_for('auth.cadastro') }}">
+          href="{{ url_for('auth.register') }}">
           Cadastre-se
         </a>
       </p>
     </section>
   </main>
-</body>
-
-</html>
+{% endblock %}
